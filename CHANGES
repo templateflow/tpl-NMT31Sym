@@ -1,3 +1,19 @@
+## Wed Dec  9 00:00:00 2026 - T1w values from AFNI's files; codes; segmentation storage
+The four T1w images hold AFNI's values again: the int16 integers of NMT_v2.0_sym.tgz (directory
+version 21), 1 to 1025 for the head (NMT_v2.0_sym_fh/NMT_v2.0_sym_fh.nii.gz,
+NMT_v2.0_sym_05mm/NMT_v2.0_sym_05mm.nii.gz) and 0 to 1024 for the brain (the _SS files), stored
+with scl_slope 1 (scripts/restore_t1w.py). The copies of 2021 held round(1e4 x / P99.9(x)) of
+those values, with different factors for the head and the brain images; desc-brain_T1w at res-1
+is again the T1w times the brain mask, as in AFNI's files.
+The sform and qform of all 46 images now carry code 5 (template) instead of 4 (MNI152), as AFNI
+writes them (scripts/set_xform_codes.py changes only those two header fields).
+The 18 segmentations stored as uint8 (CHARM, D99 and tissues, at both resolutions) are stored as
+int16 without scaling (scripts/set_storage.py), as TemplateFlow stores every segmentation and as
+AFNI distributes CHARM and D99 (AFNI's tissue segmentation is uint8); their labels are the same.
+The surfaces and tables are unchanged.
+The LICENSE note names the archive of this symmetric template (NMT_v2.0_sym.tgz) instead of
+the asymmetric one, and two typos are fixed ("product", "explicit").
+
 future additions:
 + Add CIVET-NMT average surface
 ----------------------------------------------------------------------
