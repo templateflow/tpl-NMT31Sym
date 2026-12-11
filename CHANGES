@@ -8,7 +8,7 @@
     SPDX-License-Identifier line; docs/licenses/ has the text of LicenseRef-D99.
   - Atlases: tpl-NMT31Sym_atlases.tsv describes the atlases (each row generates its
     atlas-<label>_description.json).
-  - template_description.json: Funding corrected.
+  - template_description.json: ReferencesAndLinks, Funding corrected.
   - Rewritten: README.md.
   - New files: docs/NMTv2-README.md, docs/atlases/CHARM.md, docs/atlases/D99.md,
     docs/atlases/SARM.md, tpl-NMT31Sym_atlas-CHARM_scale-1_dseg.json,
